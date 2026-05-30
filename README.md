@@ -4,12 +4,14 @@ Static portfolio site based on the Atom HTML template and customized with Lyle Z
 
 ## Deploy
 
-This site can be deployed directly to Vercel or Netlify as a static site.
+This site can be deployed directly to Hostinger, Vercel, or Netlify as a static site.
+
+For Hostinger, upload and extract `hostinger-portfolio-upload.zip` inside `public_html`.
 
 - Build command: `npm run build`
 - Publish directory: `.`
 
-The current `index.html` uses the compiled template CSS plus `assets/styles/custom.css`, so it will also render if deployed without a build step.
+The current `index.html` uses already-compiled CSS, so it will render if deployed without a build step.
 
 ## Local Development
 

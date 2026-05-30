@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" />
+    <title>Edit Portfolio Content | Lyle Zhyla Patalod</title>
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Raleway:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+    <link href="/assets/styles/main.min.css" media="screen" rel="stylesheet" />
+    <style>
+      body {
+        background: #f4f3f8;
+      }
+
+      .editor-shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 16px;
+      }
+
+      .editor-header,
+      .editor-card {
+        border-radius: 8px;
+        background: white;
+        box-shadow: 0 14px 42px rgba(24, 20, 46, 0.08);
+      }
+
+      .editor-header {
+        padding: 28px;
+      }
+
+      .editor-card {
+        margin-top: 18px;
+        padding: 24px;
+      }
+
+      label {
+        display: block;
+        color: #5540af;
+        font-family: Raleway, sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      textarea,
+      input {
+        margin-top: 8px;
+        width: 100%;
+        border: 1px solid #d8d8d8;
+        border-radius: 6px;
+        padding: 12px;
+        font-family: "Open Sans", sans-serif;
+      }
+
+      textarea {
+        min-height: 88px;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .editor-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        background: #5540af;
+        color: white;
+        padding: 12px 18px;
+        font-weight: 700;
+      }
+
+      .editor-button.secondary {
+        background: #252426;
+      }
+
+      .editor-button.warning {
+        background: #7c7c7c;
+      }
+
+      .editor-note {
+        color: #7c7c7c;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="editor-shell">
+      <section class="editor-header">
+        <p class="font-body font-bold uppercase text-primary">Portfolio editor</p>
+        <h1 class="pt-3 font-header text-4xl font-bold text-black">Edit your portfolio content</h1>
+        <p class="editor-note pt-4">
+          This page lets you update the public portfolio without touching the code. On a static site,
+          changes are saved in this browser. Use Export and Import to keep a copy of your edits.
+        </p>
+        <div class="button-row">
+          <a class="editor-button secondary" href="/"><i class="bx bx-show"></i> View public page</a>
+          <button class="editor-button" id="saveButton" type="button"><i class="bx bx-save"></i> Save changes</button>
+          <button class="editor-button secondary" id="exportButton" type="button"><i class="bx bx-download"></i> Export JSON</button>
+          <button class="editor-button secondary" id="importButton" type="button"><i class="bx bx-upload"></i> Import JSON</button>
+          <button class="editor-button warning" id="resetButton" type="button"><i class="bx bx-reset"></i> Reset</button>
+        </div>
+      </section>
+
+      <form id="editorForm"></form>
+    </main>
+
+    <script src="/assets/js/content-manager.js"></script>
+    <script>
+      const form = document.getElementById("editorForm");
+      const content = PortfolioContent.readContent();
+
+      PortfolioContent.fields.forEach(([key, label]) => {
+        const card = document.createElement("section");
+        card.className = "editor-card";
+
+        const fieldLabel = document.createElement("label");
+        fieldLabel.setAttribute("for", key);
+        fieldLabel.textContent = label;
+
+        const value = content[key] || "";
+        const field = value.length > 70 ? document.createElement("textarea") : document.createElement("input");
+        field.id = key;
+        field.name = key;
+        field.value = value;
+
+        card.append(fieldLabel, field);
+        form.appendChild(card);
+      });
+
+      function collectForm() {
+        return PortfolioContent.fields.reduce((nextContent, [key]) => {
+          nextContent[key] = form.elements[key].value.trim();
+          return nextContent;
+        }, {});
+      }
+
+      document.getElementById("saveButton").addEventListener("click", () => {
+        PortfolioContent.saveContent(collectForm());
+        alert("Saved. Open or refresh the public page to see your changes.");
+      });
+
+      document.getElementById("exportButton").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(collectForm(), null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "portfolio-content.json";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      document.getElementById("importButton").addEventListener("click", () => {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "application/json";
+        input.addEventListener("change", async () => {
+          const imported = JSON.parse(await input.files[0].text());
+          PortfolioContent.saveContent(imported);
+          location.reload();
+        });
+        input.click();
+      });
+
+      document.getElementById("resetButton").addEventListener("click", () => {
+        if (confirm("Reset all editable content to the default resume-based text?")) {
+          localStorage.removeItem(PortfolioContent.storageKey);
+          location.reload();
+        }
+      });
+    </script>
+  </body>
+</html>

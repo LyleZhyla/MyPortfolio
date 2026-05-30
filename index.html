@@ -154,9 +154,9 @@
         <li class="group pl-6">
           
           <span
-            @click="triggerNavItem('#clients')"
+            @click="triggerNavItem('#education')"
             class="cursor-pointer pt-0.5 font-header font-semibold uppercase text-white"
-            >Clients</span
+            >Education</span
           >
           
           <span
@@ -275,9 +275,9 @@
       <li class="py-2">
         
         <span
-          @click="triggerMobileNavItem('#clients')"
+          @click="triggerMobileNavItem('#education')"
           class="cursor-pointer pt-0.5 font-header font-semibold uppercase text-white"
-          >Clients</span
+          >Education</span
         >
         
       </li>
@@ -349,6 +349,7 @@
       <div class="pt-8 sm:pt-10 lg:pl-8 lg:pt-0">
         <h1
           class="text-center font-header text-4xl text-white sm:text-left sm:text-5xl md:text-6xl"
+          data-edit="hero.title"
         >
           Hello I'm Lyle Zhyla Patalod!
         </h1>
@@ -409,9 +410,9 @@
       <h4
         class="pt-6 font-header text-xl font-medium text-black sm:text-2xl lg:text-3xl"
       >
-        I'm a Web Developer & Information Technology Lecturer
+        <span data-edit="about.subtitle">I'm a Web Developer & Information Technology Lecturer</span>
       </h4>
-      <p class="pt-6 font-body leading-relaxed text-grey-20">
+      <p class="pt-6 font-body leading-relaxed text-grey-20" data-edit="about.body">
         Highly organized and detail-oriented IT professional with experience in
         web development, programming, database management, administrative
         support, scheduling, customer communication, data management,
@@ -513,7 +514,7 @@
   <h3
     class="pt-6 text-center font-header text-xl font-medium text-black sm:text-2xl lg:text-3xl"
   >
-    These are the services I offer
+    <span data-edit="services.subtitle">These are the services I offer</span>
   </h3>
 
   <div
@@ -538,10 +539,10 @@
         <h3
           class="pt-8 text-lg font-semibold uppercase text-primary group-hover:text-yellow lg:text-xl"
         >
-          WEB DEVELOPMENT
+          <span data-edit="services.0.title">WEB DEVELOPMENT</span>
         </h3>
         <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-          Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.
+          <span data-edit="services.0.description">Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.</span>
         </p>
       </div>
     </div>
@@ -564,10 +565,10 @@
         <h3
           class="pt-8 text-lg font-semibold uppercase text-primary group-hover:text-yellow lg:text-xl"
         >
-          Technical Writing
+          <span data-edit="services.1.title">Technical Writing</span>
         </h3>
         <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-          Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.
+          <span data-edit="services.1.description">Preparing technical documentation, reports, instructional materials, academic research outputs, and clear project notes.</span>
         </p>
       </div>
     </div>
@@ -590,10 +591,10 @@
         <h3
           class="pt-8 text-lg font-semibold uppercase text-primary group-hover:text-yellow lg:text-xl"
         >
-          IT Instruction
+          <span data-edit="services.2.title">IT Instruction</span>
         </h3>
         <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-          Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.
+          <span data-edit="services.2.description">Teaching programming, web development, database management, laboratory activities, and project-based IT lessons.</span>
         </p>
       </div>
     </div>
@@ -616,10 +617,10 @@
         <h3
           class="pt-8 text-lg font-semibold uppercase text-primary group-hover:text-yellow lg:text-xl"
         >
-          Communication Support
+          <span data-edit="services.3.title">Communication Support</span>
         </h3>
         <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-          Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.
+          <span data-edit="services.3.description">Managing email correspondence, scheduling, customer communication, client intake, and organized follow-up workflows.</span>
         </p>
       </div>
     </div>
@@ -642,10 +643,10 @@
         <h3
           class="pt-8 text-lg font-semibold uppercase text-primary group-hover:text-yellow lg:text-xl"
         >
-          Administrative Support
+          <span data-edit="services.4.title">Administrative Support</span>
         </h3>
         <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-          Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.
+          <span data-edit="services.4.description">Handling records management, data entry, confidential documentation, reports, and academic coordination tasks.</span>
         </p>
       </div>
     </div>
@@ -668,10 +669,10 @@
         <h3
           class="pt-8 text-lg font-semibold uppercase text-primary group-hover:text-yellow lg:text-xl"
         >
-          Web Design
+          <span data-edit="services.5.title">Web Design</span>
         </h3>
         <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-          Building responsive websites and practical systems using HTML, CSS, JavaScript, Flask, Bootstrap, Tailwind CSS, and REST APIs.
+          <span data-edit="services.5.description">Designing clean interfaces and web pages that support school, business, and organization workflows.</span>
         </p>
       </div>
     </div>
@@ -744,42 +745,47 @@
   </div>
 </div>
 
-<div class="bg-grey-50" id="clients">
+<div class="bg-grey-50" id="education">
   <div class="container py-16 md:py-20">
     <div class="mx-auto w-full sm:w-3/4 lg:w-full">
       <h2
         class="text-center font-header text-4xl font-semibold uppercase text-primary sm:text-5xl lg:text-6xl"
       >
-        Affiliations & references
+        <span data-edit="education.title">Educational background</span>
       </h2>
       <div class="flex flex-wrap items-center justify-center pt-4 sm:pt-4">
         <span class="m-8 block">
           <span class="font-header text-xl font-bold uppercase text-primary"
-            >Tarlac Agricultural University</span
-          >
+            data-edit="education.0.title">Master of Science in Information Technology</span>
+          <span class="block pt-2 text-center font-body text-grey-20"
+            data-edit="education.0.description">Major in System Development, Nueva Ecija University of Science and Technology, January 2025 - Present</span>
         </span>
         <span class="m-8 block">
           <span class="font-header text-xl font-bold uppercase text-primary"
-            >RB Robinos Review Services</span
-          >
-        </span>
-
-        <span class="m-8 block">
-          <span class="font-header text-xl font-bold uppercase text-primary"
-            >Nueva Ecija University of Science and Technology</span
-          >
+            data-edit="education.1.title">Bachelor of Science in Information Technology</span>
+          <span class="block pt-2 text-center font-body text-grey-20"
+            data-edit="education.1.description">Tarlac Agricultural University, August 2020 - May 2024, Cum Laude</span>
         </span>
 
         <span class="m-8 block">
           <span class="font-header text-xl font-bold uppercase text-primary"
-            >References available upon request</span
-          >
+            data-edit="education.2.title">International Exchange Student Program</span>
+          <span class="block pt-2 text-center font-body text-grey-20"
+            data-edit="education.2.description">Indonesia, 5 months</span>
         </span>
 
         <span class="m-8 block">
           <span class="font-header text-xl font-bold uppercase text-primary"
-            >Additional affiliations coming soon</span
-          >
+            data-edit="education.3.title">Certifications & Trainings</span>
+          <span class="block pt-2 text-center font-body text-grey-20"
+            data-edit="education.3.description">Web development, database management, Python programming, software development, data analytics, and academic writing seminars</span>
+        </span>
+
+        <span class="m-8 block">
+          <span class="font-header text-xl font-bold uppercase text-primary"
+            data-edit="education.4.title">Additional education</span>
+          <span class="block pt-2 text-center font-body text-grey-20"
+            data-edit="education.4.description">Available upon request</span>
         </span>
       </div>
     </div>
@@ -830,15 +836,15 @@
             <i class="bx bxs-right-arrow hidden text-primary md:block"></i>
             <div class="md:-mt-1 md:pl-8">
               <span class="block font-body font-bold text-grey-40"
-                >October 2024 - May 2026</span
+                data-edit="work.0.dates">October 2024 - May 2026</span
               >
               <span
                 class="block pt-2 font-header text-xl font-bold uppercase text-primary"
-                >Instructor I</span
+                data-edit="work.0.role">Instructor I</span
               >
               <div class="pt-2">
                 <span class="block font-body text-black"
-                  >Taught web development, programming, database management, and information technology courses. Developed instructional materials and guided student software projects.</span
+                  data-edit="work.0.description">Taught web development, programming, database management, and information technology courses. Developed instructional materials and guided student software projects.</span
                 >
               </div>
             </div>
@@ -873,15 +879,15 @@
             <i class="bx bxs-right-arrow hidden text-primary md:block"></i>
             <div class="md:-mt-1 md:pl-8">
               <span class="block font-body font-bold text-grey-40"
-                >May 2024 - October 2024</span
+                data-edit="work.1.dates">May 2024 - October 2024</span
               >
               <span
                 class="block pt-2 font-header text-xl font-bold uppercase text-primary"
-                >Intake Coordinator</span
+                data-edit="work.1.role">Intake Coordinator</span
               >
               <div class="pt-2">
                 <span class="block font-body text-black"
-                  >Taught web development, programming, database management, and information technology courses. Developed instructional materials and guided student software projects.</span
+                  data-edit="work.1.description">Coordinated client intake and appointment scheduling. Maintained confidential records and databases, managed communications, documentation, reporting, and verified service records.</span
                 >
               </div>
             </div>
@@ -916,15 +922,15 @@
             <i class="bx bxs-right-arrow hidden text-primary md:block"></i>
             <div class="md:-mt-1 md:pl-8">
               <span class="block font-body font-bold text-grey-40"
-                >January 2025 - Present</span
+                data-edit="work.2.dates">January 2025 - Present</span
               >
               <span
                 class="block pt-2 font-header text-xl font-bold uppercase text-primary"
-                >MSIT - System Development</span
+                data-edit="work.2.role">MSIT - System Development</span
               >
               <div class="pt-2">
                 <span class="block font-body text-black"
-                  >Taught web development, programming, database management, and information technology courses. Developed instructional materials and guided student software projects.</span
+                  data-edit="work.2.description">Graduate studies at Nueva Ecija University of Science and Technology, focused on system development and applied information technology.</span
                 >
               </div>
             </div>
@@ -1067,10 +1073,10 @@
         </div>
         <div class="bg-white py-6 px-5 xl:py-8">
           <span class="block font-body text-lg font-semibold text-black"
-            >Web Development and Responsive Design Workshop</span
+            data-edit="training.0.title">Web Development and Responsive Design Workshop</span
           >
           <span class="block pt-2 font-body text-grey-20"
-            >Training in responsive layouts, front-end foundations, and practical web development workflows.</span
+            data-edit="training.0.description">Training in responsive layouts, front-end foundations, and practical web development workflows.</span
           >
         </div>
       </a>
@@ -1089,10 +1095,10 @@
         </div>
         <div class="bg-white py-6 px-5 xl:py-8">
           <span class="block font-body text-lg font-semibold text-black"
-            >Database Management and SQL Training</span
+            data-edit="training.1.title">Database Management and SQL Training</span
           >
           <span class="block pt-2 font-body text-grey-20"
-            >Training in responsive layouts, front-end foundations, and practical web development workflows.</span
+            data-edit="training.1.description">Training in database design, SQL fundamentals, data handling, and information management.</span
           >
         </div>
       </a>
@@ -1111,10 +1117,10 @@
         </div>
         <div class="bg-white py-6 px-5 xl:py-8">
           <span class="block font-body text-lg font-semibold text-black"
-            >Python Programming Workshop</span
+            data-edit="training.2.title">Python Programming Workshop</span
           >
           <span class="block pt-2 font-body text-grey-20"
-            >Training in responsive layouts, front-end foundations, and practical web development workflows.</span
+            data-edit="training.2.description">Workshop covering Python programming fundamentals and software development problem solving.</span
           >
         </div>
       </a>
@@ -1131,10 +1137,10 @@
   <h4
     class="pt-6 text-center font-header text-xl font-medium text-black sm:text-2xl lg:text-3xl"
   >
-    Available for web development, IT, and admin support opportunities
+    <span data-edit="contact.subtitle">Available for web development, IT, and admin support opportunities</span>
   </h4>
   <div class="mx-auto w-full pt-5 text-center sm:w-2/3 lg:pt-6">
-    <p class="font-body text-grey-10">
+    <p class="font-body text-grey-10" data-edit="contact.body">
       You can reach me through email, phone, or my social profiles. The form
       keeps the original template layout and opens your email app when sent.
     </p>
@@ -1181,7 +1187,7 @@
           My Phone
         </p>
       </div>
-      <p class="pt-2 text-left font-body font-bold text-primary lg:text-lg">
+      <p class="pt-2 text-left font-body font-bold text-primary lg:text-lg" data-edit="contact.phone">
         0966-650-5101
       </p>
     </div>
@@ -1194,7 +1200,7 @@
           My Email
         </p>
       </div>
-      <p class="pt-2 text-left font-body font-bold text-primary lg:text-lg">
+      <p class="pt-2 text-left font-body font-bold text-primary lg:text-lg" data-edit="contact.email">
         zhyla.patalod@gmail.com
       </p>
     </div>
@@ -1207,7 +1213,7 @@
           My Address
         </p>
       </div>
-      <p class="pt-2 text-left font-body font-bold text-primary lg:text-lg">
+      <p class="pt-2 text-left font-body font-bold text-primary lg:text-lg" data-edit="contact.address">
         Camiling, Tarlac, Philippines 2306
       </p>
     </div>
@@ -1277,6 +1283,7 @@
 
     </div>
 
+    <script src="/assets/js/content-manager.js"></script>
     <script src="/assets/js/main.js"></script>
 
     
