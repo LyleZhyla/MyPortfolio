@@ -1,0 +1,12 @@
+{
+  "name": "lyle-zhyla-portfolio",
+  "version": "1.0.0",
+  "author": "Lyle Zhyla",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve-static.mjs",
+    "dev": "node scripts/serve-static.mjs",
+    "develop": "node scripts/serve-static.mjs",
+    "build": "node -e \"console.log('Static portfolio ready for deployment')\""
+  }
+}
